@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+
+# website download binaries (too large for git; host them on a release/CDN)
+website/downloads/*.exe

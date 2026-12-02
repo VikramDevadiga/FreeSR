@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>FreeSR Region</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; user-select: none; cursor: crosshair;
+      font: 600 13px/1.3 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #fff; }
+    body { background: transparent center / 100% 100% no-repeat; }
+    #shade { position: fixed; inset: 0; background: rgba(6, 7, 12, 0.5); }
+    #sel { position: fixed; display: none; outline: 2px solid #7c5cff; box-shadow: 0 0 0 100vmax rgba(6, 7, 12, 0.5); cursor: move; }
+    #sel::before, #sel::after { content: ""; position: absolute; pointer-events: none; border: 0 dashed rgba(255, 255, 255, 0.28); }
+    #sel::before { left: 33.33%; right: 33.33%; top: 0; bottom: 0; border-left-width: 1px; border-right-width: 1px; }
+    #sel::after { top: 33.33%; bottom: 33.33%; left: 0; right: 0; border-top-width: 1px; border-bottom-width: 1px; }
+    .h { position: absolute; width: 12px; height: 12px; background: #fff; border: 2px solid #7c5cff; border-radius: 3px; }
+    .h[data-h="nw"] { left: -7px; top: -7px; cursor: nwse-resize; }
+    .h[data-h="ne"] { right: -7px; top: -7px; cursor: nesw-resize; }
+    .h[data-h="sw"] { left: -7px; bottom: -7px; cursor: nesw-resize; }
+    .h[data-h="se"] { right: -7px; bottom: -7px; cursor: nwse-resize; }
+    .h[data-h="n"] { left: calc(50% - 6px); top: -7px; cursor: ns-resize; }
+    .h[data-h="s"] { left: calc(50% - 6px); bottom: -7px; cursor: ns-resize; }
+    .h[data-h="w"] { top: calc(50% - 6px); left: -7px; cursor: ew-resize; }
+    .h[data-h="e"] { top: calc(50% - 6px); right: -7px; cursor: ew-resize; }
+    #dims { position: absolute; left: 0; top: -30px; background: #7c5cff; padding: 4px 8px; border-radius: 6px;
+      font: 700 12px/1 "Cascadia Mono", Consolas, monospace; white-space: nowrap; pointer-events: none; }
+    #toolbar { position: fixed; display: none; align-items: center; gap: 6px; padding: 6px; background: rgba(17, 18, 24, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); cursor: default; }
+    #toolbar select, #toolbar button { font: inherit; color: #e8e9f0; border-radius: 9px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1d1e28; padding: 0 12px; cursor: pointer; }
+    #toolbar select { padding: 0 8px; outline: none; }
+    #toolbar button:hover { background: #262735; }
+    #toolbar .go { background: #ff3b5c; border-color: transparent; color: #fff; font-weight: 700; }
+    #toolbar .go:hover { background: #ff5574; }
+    #toolbar.shot .go { background: #7c5cff; }
+    #hint { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
+      background: rgba(17, 18, 24, 0.9); padding: 18px 24px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    #hint strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    #hint span { color: #a9acbd; font-weight: 500; }
+    kbd { font: 600 11px/1 Consolas, monospace; background: #2a2b38; padding: 3px 6px; border-radius: 5px; color: #ddd; }
+    .gx, .gy { position: fixed; background: rgba(124, 92, 255, 0.7); pointer-events: none; }
+    .gx { top: 0; bottom: 0; width: 1px; }
+    .gy { left: 0; right: 0; height: 1px; }
+  </style>
+</head>
+<body>
+  <div id="shade"></div>
+  <div class="gx" id="gx"></div><div class="gy" id="gy"></div>
+  <div id="sel">
+    <div id="dims"></div>
+    <div class="h" data-h="nw"></div><div class="h" data-h="n"></div><div class="h" data-h="ne"></div>
+    <div class="h" data-h="w"></div><div class="h" data-h="e"></div>
+    <div class="h" data-h="sw"></div><div class="h" data-h="s"></div><div class="h" data-h="se"></div>
+  </div>
+  <div id="hint"><strong id="hintTitle">Drag to select an area</strong><span><kbd>Esc</kbd> to cancel</span></div>
+  <div id="toolbar">
+    <select id="aspect" title="Aspect ratio / preset size">
+      <option value="free">Free size</option>
+      <option value="16:9">16:9</option>
+      <option value="9:16">9:16</option>
+      <option value="1:1">1:1</option>
+      <option value="4:3">4:3</option>
+      <option value="21:9">21:9</option>
+      <option value="fix:1920x1080">1920 × 1080 px</option>
+      <option value="fix:1280x720">1280 × 720 px</option>
+      <option value="fix:1080x1920">1080 × 1920 px</option>
+      <option value="fix:1080x1080">1080 × 1080 px</option>
+    </select>
+    <button id="full">Full screen</button>
+    <button id="cancel">Cancel</button>
+    <button id="ok" class="go">Record</button>
+  </div>
+  <script src="region.js"></script>
+</body>
+</html>

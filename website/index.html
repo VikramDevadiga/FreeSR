@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PSR — Pro Screen Recorder for Windows by RedRope | Free Download</title>
+  <meta name="description" content="PSR (Pro Screen Recorder) by RedRope is a free screen recorder for Windows with no watermark, no time limit and no account. Record in 4K at 60 fps with system audio, mic, webcam and smart zoom, then trim and export in the built-in editor." />
+  <meta name="theme-color" content="#08090d" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PSR — Pro Screen Recorder" />
+  <meta property="og:title" content="PSR — Pro Screen Recorder. Free download for Windows." />
+  <meta property="og:description" content="No watermark. No time limit. No account. 4K at 60 fps, system audio + mic, webcam, smart zoom and a built-in editor. Free download for Windows." />
+  <meta name="twitter:card" content="summary" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PSR - Pro Screen Recorder",
+    "alternateName": "PSR",
+    "description": "Free screen recorder for Windows with no watermark, no time limit and no account.",
+    "author": { "@type": "Organization", "name": "RedRope" },
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "1.0.0",
+    "fileSize": "138MB",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #08090d;
+      --bg-2: #0c0d13;
+      --surface: #111219;
+      --surface-2: #171821;
+      --surface-3: #1f2130;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-2: rgba(255, 255, 255, 0.12);
+      --text: #eef0f6;
+      --text-2: #b6b9c8;
+      --muted: #81859a;
+      --violet: #8b5cf6;
+      --accent: #7c5cff;
+      --accent-2: #a58fff;
+      --pink: #e64a9e;
+      --rec: #ff3b5c;
+      --ok: #34d399;
+      --grad: linear-gradient(100deg, #8b5cf6 0%, #c24fd2 48%, #ff3b5c 100%);
+      --grad-soft: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(255, 59, 92, 0.12));
+      --radius: 20px;
+      --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      --gutter: 24px;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; line-height: 1.08; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+    ::selection { background: rgba(124, 92, 255, 0.45); }
+    [hidden] { display: none !important; }
+
+    .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .skip:focus { top: 12px; }
+
+    kbd {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 30px; padding: 0 9px;
+      font: 600 13px/1 var(--font-mono);
+      color: var(--text);
+      background: linear-gradient(#262838, #1b1c28);
+      border: 1px solid var(--line-2); border-bottom-width: 3px; border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* ------------------------------------------------ buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      height: 46px; padding: 0 20px; border-radius: 999px;
+      font: 600 15px/1 var(--font-body); white-space: nowrap; cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      color: #fff; background: var(--grad);
+      box-shadow: 0 10px 30px -10px rgba(194, 79, 210, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 16px 40px -10px rgba(194, 79, 210, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+    .btn-ghost { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: var(--line-2); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+    .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; }
+    .btn-sm .i { width: 17px; height: 17px; }
+    .btn-xl { height: 64px; padding: 0 28px 0 12px; gap: 14px; border-radius: 18px; }
+    .btn-xl .btn-ico {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .btn-xl .btn-ico .i { width: 22px; height: 22px; stroke-width: 2.2; }
+    .btn-xl .btn-text { display: grid; gap: 5px; text-align: left; }
+    .btn-xl strong { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .btn-xl small { font-size: 12.5px; font-weight: 500; opacity: 0.85; }
+    .btn-ghost.btn-xl { padding: 0 24px; }
+
+    .free-tag {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px;
+      font: 700 11.5px/1 var(--font-mono); letter-spacing: 0.08em; color: #08090d;
+      background: linear-gradient(100deg, #b9f7d7, #34d399);
+    }
+
+    /* ------------------------------------------------ nav */
+    .nav {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background-color .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+    }
+    .nav.scrolled { background: rgba(8, 9, 13, 0.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
+    /* PSR wordmark: heavy text, same face and gradient as the app's title bar */
+    .psr-mark {
+      display: inline-block; padding-right: 0.07em;
+      font-family: "Arial Black", "Archivo Black", "Segoe UI Black", system-ui, sans-serif;
+      font-weight: 900; line-height: 1; letter-spacing: -0.07em;
+      background: linear-gradient(110deg, #a58bff 0%, #7c5cff 52%, #ff5575 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 12px; }
+    .logo .psr-mark { font-size: 30px; }
+    .logo-text { display: grid; gap: 5px; padding-left: 12px; border-left: 1px solid var(--line-2); }
+    .logo-name { font: 650 13.5px/1 var(--font-body); color: var(--text); letter-spacing: 0.01em; white-space: nowrap; }
+    .logo-by { display: inline-flex; align-items: center; gap: 5px; font: 500 11.5px/1 var(--font-body); color: var(--muted); white-space: nowrap; }
+    .logo-by img, .credit img { width: 14px; height: 14px; border-radius: 3px; }
+    .logo-by b, .credit b { color: var(--text-2); font-weight: 700; }
+    .nav-links { display: flex; gap: 4px; margin-left: auto; }
+    .nav-links a { padding: 8px 12px; border-radius: 10px; color: var(--text-2); font-size: 14.5px; font-weight: 500; transition: color .2s, background-color .2s; }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+    /* ------------------------------------------------ hero */
+    .hero { position: relative; padding: 148px 0 40px; isolation: isolate; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 1100px; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(640px 380px at 50% 18%, rgba(124, 92, 255, 0.30), transparent 70%),
+        radial-gradient(520px 340px at 78% 62%, rgba(255, 59, 92, 0.16), transparent 70%),
+        radial-gradient(520px 340px at 18% 66%, rgba(139, 92, 246, 0.16), transparent 70%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px; background-position: center top;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 10%, transparent 70%);
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 10%, transparent 70%);
+    }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-2);
+      color: var(--text-2); font-size: 14px; font-weight: 500;
+      transition: border-color .2s, background-color .2s;
+    }
+    .eyebrow:hover { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); }
+    .eyebrow .i { width: 15px; height: 15px; }
+    .hero h1 { margin-top: 26px; font-size: clamp(42px, 7.4vw, 88px); font-weight: 750; max-width: 13ch; }
+    .lede { margin-top: 24px; max-width: 640px; color: var(--text-2); font-size: clamp(16.5px, 1.9vw, 19px); line-height: 1.6; }
+    .cta-row { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .meta { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; color: var(--muted); font-size: 13.5px; }
+    .meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .meta .i { width: 15px; height: 15px; color: var(--ok); }
+    .os-note {
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(245, 165, 36, 0.08); border: 1px solid rgba(245, 165, 36, 0.25); color: #f6c46a; font-size: 14px; text-align: left;
+    }
+    .os-note .i { width: 18px; height: 18px; }
+
+    /* ------------------------------------------------ hero stage (animated recording mock) */
+    .hero-stage { position: relative; margin-top: 72px; }
+    .stage {
+      position: relative; max-width: 1040px; margin: 0 auto; padding: 14px;
+      border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+      border: 1px solid var(--line-2);
+      box-shadow: 0 40px 120px -30px rgba(124, 92, 255, 0.45), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+    }
+    /* everything inside .studio is sized in cqw so the mock scales as one picture */
+    .studio {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+      container-type: inline-size;
+      background:
+        radial-gradient(120% 90% at 0% 0%, #6d4aff 0%, transparent 55%),
+        radial-gradient(120% 90% at 100% 100%, #ff3b5c 0%, transparent 55%),
+        linear-gradient(135deg, #5b3df0, #b13fc6 55%, #ff4f6d);
+    }
+    .zoom {
+      position: absolute; inset: 7% 8%;
+      transform-origin: 40% 40.5%;
+      animation: smartzoom 9s cubic-bezier(.6,.05,.25,1) infinite;
+    }
+    .screen {
+      position: absolute; inset: 0; border-radius: 1.2cqw; overflow: hidden;
+      background: #0f1117; border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 3cqw 6cqw -1.2cqw rgba(20, 0, 40, 0.6);
+      display: flex; flex-direction: column;
+    }
+    .win-bar { display: flex; align-items: center; gap: .7cqw; height: 3.36cqw; padding: 0 1.38cqw; background: #161821; border-bottom: 1px solid rgba(255,255,255,.06); flex: none; }
+    .win-bar i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #3a3d4f; }
+    .win-bar span { margin-left: 1cqw; font: 500 1.19cqw/1 var(--font-body); color: #8e93a8; }
+    .win-body { display: flex; flex: 1; min-height: 0; }
+    .gutter { width: 4.35cqw; flex: none; padding-top: 1.38cqw; background: #12141b; color: #4c5066; font: 1.24cqw/2.67cqw var(--font-mono); text-align: center; }
+    .code { flex: 1; min-width: 0; padding: 1.38cqw 1.78cqw; font: 1.334cqw/2.67cqw var(--font-mono); color: #c9cde0; white-space: pre; overflow: hidden; }
+    .code .k { color: #c792ea; } .code .f { color: #82aaff; } .code .s { color: #c3e88d; } .code .c { color: #5c6178; font-style: italic; }
+    .code .hl { display: inline-block; width: calc(100% + 3.56cqw); margin: 0 -1.78cqw; padding: 0 1.78cqw; background: rgba(124, 92, 255, 0.2); }
+    .cursor {
+      position: absolute; left: 72%; top: 82%; width: 2.2cqw; height: 2.2cqw; margin: -.28cqw 0 0 -.46cqw; z-index: 3;
+      animation: cursor 9s cubic-bezier(.55,.05,.3,1) infinite;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.5));
+    }
+    .cursor svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #111; stroke-width: 1.4; stroke-linejoin: round; }
+    .ripple {
+      position: absolute; left: 40%; top: 40.5%; width: 6.4cqw; height: 6.4cqw; margin: -3.2cqw 0 0 -3.2cqw; z-index: 2;
+      border-radius: 50%; border: max(2px, .3cqw) solid #ffd84d; background: rgba(255, 216, 77, 0.18);
+      opacity: 0; animation: ripple 9s ease-out infinite;
+    }
+    .cam {
+      position: absolute; right: 3.2%; bottom: 5%; width: 17%; aspect-ratio: 1; border-radius: 50%; z-index: 4;
+      background: radial-gradient(circle at 50% 38%, #f3c6a5 0 17%, transparent 17.5%),
+                  radial-gradient(ellipse 42% 30% at 50% 92%, #2f3a5c 0 98%, transparent 100%),
+                  radial-gradient(circle at 50% 40%, #3b2a6e, #1a1630);
+      border: max(2px, .3cqw) solid rgba(255,255,255,.9);
+      box-shadow: 0 1.2cqw 3cqw -.6cqw rgba(0,0,0,.55);
+    }
+    .cam::after { content: ""; position: absolute; inset: -.9cqw; border-radius: 50%; border: max(1px, .2cqw) solid rgba(255,255,255,.35); animation: talk 1.6s ease-in-out infinite; }
+    .keys {
+      position: absolute; left: 50%; bottom: 7%; z-index: 4; display: flex; align-items: center; gap: .8cqw;
+      padding: 1cqw 1.4cqw; border-radius: 1.4cqw; background: rgba(10, 10, 16, 0.82); border: 1px solid rgba(255,255,255,.14);
+      color: var(--muted); font: 600 1.4cqw/1 var(--font-mono);
+      transform: translateX(-50%); opacity: 0; animation: keys 9s ease infinite;
+      backdrop-filter: blur(6px);
+    }
+    .keys kbd { min-width: 3cqw; height: 3cqw; padding: 0 .9cqw; font-size: 1.3cqw; border-radius: .8cqw; border-bottom-width: max(2px, .3cqw); }
+    .rec-pill {
+      position: absolute; top: 30px; left: 30px; z-index: 5; display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 12px; border-radius: 10px; background: rgba(8, 9, 13, 0.78); border: 1px solid rgba(255,255,255,.12);
+      font: 600 12.5px/1 var(--font-mono); letter-spacing: 0.06em; backdrop-filter: blur(6px);
+    }
+    .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 0 rgba(255,59,92,.7); animation: pulse 1.6s ease-out infinite; }
+    .rec-pill .tc { color: var(--text-2); letter-spacing: 0.02em; }
+    .vf { position: absolute; width: 26px; height: 26px; z-index: 5; border: 3px solid rgba(255,255,255,.9); pointer-events: none; }
+    .vf-tr { top: 24px; right: 24px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+    .vf-bl { bottom: 24px; left: 24px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+    .vf-br { bottom: 24px; right: 24px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+    .controlbar {
+      position: absolute; left: 50%; bottom: -28px; z-index: 6; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 4px; padding: 7px; border-radius: 16px;
+      background: rgba(20, 21, 28, 0.92); border: 1px solid var(--line-2);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,.7); backdrop-filter: blur(10px);
+    }
+    .controlbar .cb-time { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; font: 600 14px/1 var(--font-mono); }
+    .controlbar .cb-time .rec-dot { width: 9px; height: 9px; }
+    .controlbar .cb-btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: var(--text-2); background: rgba(255,255,255,.05); }
+    .controlbar .cb-btn .i { width: 18px; height: 18px; }
+    .controlbar .cb-stop { background: var(--rec); color: #fff; }
+    .controlbar .cb-sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 4px; }
+
+    /* rotating "FREE DOWNLOAD" sticker */
+    .free-badge {
+      position: absolute; z-index: 8; top: -66px; right: max(calc(50% - 560px), 8px);
+      width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center;
+      transition: transform .3s ease;
+    }
+    .free-badge:hover { transform: scale(1.06) rotate(-4deg); }
+    .free-badge-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+    .free-badge-ring circle { fill: #0d0e14; stroke: rgba(255,255,255,.14); stroke-width: 1; }
+    .free-badge-ring text { fill: var(--text); font: 700 13.5px var(--font-mono); letter-spacing: 0.12em; }
+    .free-badge-core {
+      position: relative; display: grid; place-items: center; gap: 1px; width: 84px; height: 84px; border-radius: 50%;
+      background: var(--grad); color: #fff; box-shadow: 0 10px 26px -6px rgba(194, 79, 210, 0.8), inset 0 1px 0 rgba(255,255,255,.3);
+      align-content: center;
+    }
+    .free-badge-core .i { width: 22px; height: 22px; stroke-width: 2.4; }
+    .free-badge-core b { font: 800 15px/1 var(--font-display); letter-spacing: 0.06em; }
+
+    @keyframes smartzoom {
+      0%, 17% { transform: scale(1); }
+      27%, 60% { transform: scale(1.2); }
+      72%, 100% { transform: scale(1); }
+    }
+    @keyframes cursor {
+      0% { left: 72%; top: 82%; }
+      16%, 62% { left: 40%; top: 40.5%; }
+      82% { left: 58%; top: 66%; }
+      100% { left: 72%; top: 82%; }
+    }
+    @keyframes ripple {
+      0%, 17% { opacity: 0; transform: scale(.2); }
+      18% { opacity: 1; transform: scale(.25); }
+      30% { opacity: 0; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+    @keyframes keys {
+      0%, 32% { opacity: 0; transform: translate(-50%, 10px); }
+      36%, 56% { opacity: 1; transform: translate(-50%, 0); }
+      62%, 100% { opacity: 0; transform: translate(-50%, 10px); }
+    }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,92,.65); } 80%, 100% { box-shadow: 0 0 0 10px rgba(255,59,92,0); } }
+    @keyframes talk { 0%, 100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.05); opacity: .8; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ------------------------------------------------ no-catch strip */
+    .proof { padding: 96px 0 24px; }
+    .proof-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .proof-list li {
+      display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px;
+      background: rgba(255,255,255,.025); border: 1px solid var(--line);
+    }
+    .proof-ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(52, 211, 153, 0.12); color: var(--ok); }
+    .proof-ico .i { width: 18px; height: 18px; stroke-width: 2.4; }
+    .proof-list b { display: block; font-size: 15.5px; font-weight: 650; }
+    .proof-list div > span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    /* ------------------------------------------------ sections */
+    section.block { padding: 112px 0 0; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+    .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); }
+    .section-head { max-width: 720px; }
+    .section-head.center { margin: 0 auto; text-align: center; }
+    .section-head h2 { margin-top: 16px; font-size: clamp(32px, 4.6vw, 52px); font-weight: 720; }
+    .section-head p { margin-top: 16px; color: var(--text-2); font-size: 17.5px; }
+
+    /* features bento */
+    .bento { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      position: relative; padding: 28px; border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .card:hover { border-color: var(--line-2); }
+    .card.wide { grid-column: span 2; }
+    .card-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--grad-soft); border: 1px solid rgba(165, 143, 255, 0.22); color: #d9cfff; }
+    .card-ico .i { width: 22px; height: 22px; }
+    .card h3 { margin-top: 20px; font-size: 23px; font-weight: 680; }
+    .card > p { margin-top: 8px; color: var(--text-2); }
+    .ticks { margin-top: 18px; display: grid; gap: 10px; }
+    .ticks li { position: relative; padding-left: 26px; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+    .ticks li::before {
+      content: ""; position: absolute; left: 2px; top: 7px; width: 12px; height: 7px;
+      border-left: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: rotate(-45deg);
+    }
+    .ticks.two { grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+    .chips { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid var(--line-2); font: 500 13px/1 var(--font-mono); color: var(--text-2); }
+    .chip.on { color: #fff; border-color: rgba(165, 143, 255, 0.5); background: rgba(124, 92, 255, 0.18); }
+    .chip .i { width: 15px; height: 15px; }
+    .chip-label { width: 100%; margin-top: 6px; font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    .fx-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .fx { padding: 16px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+    .fx .i { width: 20px; height: 20px; color: var(--accent-2); }
+    .fx b { display: block; margin-top: 10px; font-size: 15px; font-weight: 650; }
+    .fx span { display: block; margin-top: 3px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+
+    .meter { margin-top: 24px; display: flex; align-items: flex-end; gap: 4px; height: 44px; }
+    .meter i { flex: 1; height: 100%; border-radius: 3px; background: linear-gradient(to top, var(--ok), #a3e635 70%, #facc15); transform-origin: bottom; animation: level 1.2s ease-in-out infinite alternate; }
+    @keyframes level { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+
+    .filmstrip { margin-top: 26px; height: 62px; display: flex; gap: 3px; padding: 4px; border-radius: 12px; background: #0b0c11; border: 1px solid var(--line); }
+    .filmstrip i { flex: 1 1 0; border-radius: 6px; background: linear-gradient(135deg, #2b2450, #4b2b5e); }
+    .filmstrip i:nth-child(3n) { background: linear-gradient(135deg, #3b2d6b, #6b2f5c); }
+    .filmstrip i:nth-child(4n) { background: linear-gradient(135deg, #24304f, #3d2a66); }
+    .filmstrip > i { opacity: .32; }
+    .trim { position: relative; flex: 7 1 0; display: flex; gap: 3px; border-radius: 7px; outline: 3px solid #ffd84d; outline-offset: 1px; }
+    .trim::before, .trim::after { content: ""; position: absolute; top: 50%; z-index: 1; width: 8px; height: 26px; margin-top: -13px; border-radius: 4px; background: #ffd84d; }
+    .trim::before { left: -8px; } .trim::after { right: -8px; }
+    .playhead { position: absolute; top: -9px; bottom: -9px; left: 42%; z-index: 2; width: 2px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px rgba(255,255,255,.6); }
+    .playhead::before { content: ""; position: absolute; top: -2px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+
+    .swatches { display: flex; gap: 8px; margin-top: 14px; }
+    .swatches i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); }
+
+    /* stats band */
+    .stats { margin-top: 112px; border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(124,92,255,.06), transparent); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 44px 24px; text-align: center; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; }
+    .stat b { display: inline-block; font: 750 clamp(38px, 5vw, 58px)/1 var(--font-display); letter-spacing: -0.03em; }
+    .stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+    /* hotkeys */
+    .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+    .keylist { display: grid; gap: 10px; }
+    .keyrow {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: 16px;
+      background: rgba(255,255,255,.025); border: 1px solid var(--line);
+    }
+    .keyrow > span { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 500; }
+    .keyrow > span .i { color: var(--accent-2); }
+    .combo { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 600 13px/1 var(--font-mono); }
+    .note { margin-top: 18px; color: var(--muted); font-size: 14.5px; }
+    .note b { color: var(--text-2); font-weight: 600; }
+
+    /* under the hood */
+    .hood { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .hood .card { padding: 24px; }
+    .hood .card h3 { font-size: 19px; margin-top: 18px; }
+    .hood .card p { margin-top: 8px; color: var(--text-2); font-size: 15px; }
+    .hood .num { font: 600 12.5px/1 var(--font-mono); color: var(--muted); letter-spacing: 0.1em; }
+
+    /* download */
+    .dl {
+      position: relative; margin-top: 56px; padding: 48px; border-radius: 28px; overflow: hidden; isolation: isolate;
+      background: linear-gradient(180deg, #15151f, #0f1016); border: 1px solid var(--line-2);
+    }
+    .dl::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(500px 260px at 15% 0%, rgba(124,92,255,.28), transparent 70%), radial-gradient(500px 260px at 100% 100%, rgba(255,59,92,.16), transparent 70%);
+    }
+    .ribbon {
+      position: absolute; top: 30px; right: -52px; z-index: 2; transform: rotate(45deg);
+      width: 210px; padding: 9px 0; text-align: center;
+      background: linear-gradient(100deg, #b9f7d7, #34d399); color: #08090d;
+      font: 800 14px/1 var(--font-mono); letter-spacing: 0.2em;
+      box-shadow: 0 8px 20px -8px rgba(52, 211, 153, 0.7);
+    }
+    .dl-head { display: flex; align-items: center; gap: 20px; }
+    .psr-tile {
+      display: grid; place-items: center; flex: none; width: 84px; height: 84px; border-radius: 20px;
+      background: linear-gradient(180deg, #1c1d29, #0f1016); border: 1px solid var(--line-2);
+      box-shadow: 0 16px 36px -10px rgba(124,92,255,.6);
+    }
+    .psr-tile .psr-mark { font-size: 29px; }
+    .dl-head h3 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 720; }
+    .dl-head p { margin-top: 6px; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .dl-options { margin-top: 36px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    .opt { display: flex; flex-direction: column; padding: 26px; border-radius: 20px; background: rgba(255,255,255,.03); border: 1px solid var(--line-2); }
+    .opt.rec { border-color: rgba(165, 143, 255, 0.45); background: linear-gradient(180deg, rgba(124,92,255,.12), rgba(124,92,255,.03)); }
+    .opt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .opt h4 { margin: 0; font: 680 20px/1.2 var(--font-display); letter-spacing: -0.01em; }
+    .opt-tag { font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 9px; border-radius: 7px; color: #d9cfff; background: rgba(124,92,255,.22); }
+    .opt-tag.alt { color: var(--muted); background: rgba(255,255,255,.06); }
+    .opt .fname { margin-top: 10px; font: 500 13.5px/1.4 var(--font-mono); color: var(--muted); word-break: break-all; }
+    .opt .ticks { margin-top: 16px; margin-bottom: 24px; }
+    .opt .btn { margin-top: auto; width: 100%; }
+    .hash { margin-top: 14px; }
+    .hash summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; }
+    .hash summary::-webkit-details-marker { display: none; }
+    .hash summary::before { content: "›"; display: inline-block; font-size: 16px; line-height: 1; transition: transform .2s; }
+    .hash[open] summary::before { transform: rotate(90deg); }
+    .hash-box { margin-top: 10px; display: flex; gap: 8px; align-items: stretch; }
+    .hash code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; background: #0a0b10; border: 1px solid var(--line); font: 12.5px/1.5 var(--font-mono); color: var(--text-2); word-break: break-all; }
+    .copy { flex: none; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--text-2); font: 600 13px var(--font-body); cursor: pointer; }
+    .copy:hover { color: var(--text); background: rgba(255,255,255,.08); }
+    .dl-foot { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .dl-foot div { display: flex; gap: 12px; align-items: flex-start; color: var(--text-2); font-size: 14.5px; }
+    .dl-foot .i { color: var(--accent-2); margin-top: 2px; }
+    .dl-foot b { display: block; color: var(--text); font-weight: 600; }
+
+    /* faq */
+    .faq { margin: 56px auto 0; max-width: 820px; display: grid; gap: 12px; }
+    .faq details { border-radius: 16px; background: rgba(255,255,255,.025); border: 1px solid var(--line); transition: border-color .2s, background-color .2s; }
+    .faq details[open] { border-color: var(--line-2); background: rgba(255,255,255,.04); }
+    .faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; font-weight: 600; font-size: 16.5px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .plus { position: relative; flex: none; width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.05); }
+    .faq summary .plus::before, .faq summary .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--text-2); border-radius: 2px; transition: transform .25s ease; }
+    .faq summary .plus::after { transform: rotate(90deg); }
+    .faq details[open] .plus::after { transform: rotate(0deg); }
+    .faq .answer { padding: 0 22px 22px; color: var(--text-2); }
+    .faq .answer p + p { margin-top: 10px; }
+    .faq .answer code { padding: 2px 7px; border-radius: 6px; background: #0a0b10; border: 1px solid var(--line); font: 13.5px/1.6 var(--font-mono); color: var(--text); word-break: break-all; }
+
+    /* final CTA */
+    .final { margin-top: 128px; }
+    .final-box {
+      position: relative; padding: 72px 32px; border-radius: 32px; text-align: center; overflow: hidden; isolation: isolate;
+      background: linear-gradient(135deg, #2a1d63, #3d1752 50%, #4d1530); border: 1px solid rgba(255,255,255,.1);
+    }
+    .final-box::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 75%); mask-image: radial-gradient(ellipse at center, #000, transparent 75%); }
+    .final-rec { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 5px solid transparent; background: linear-gradient(#2a1d63, #2a1d63) padding-box, var(--grad) border-box; }
+    .final-rec::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--rec); animation: pulse 1.6s ease-out infinite; }
+    .final-box h2 { margin-top: 24px; font-size: clamp(34px, 5.4vw, 60px); font-weight: 750; }
+    .final-box p { margin: 16px auto 0; max-width: 520px; color: rgba(255,255,255,.78); font-size: 17.5px; }
+    .final-box .cta-row { margin-top: 32px; }
+    .final-box .btn-primary { background: #fff; color: #1a1030; box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); }
+    .final-box .btn-primary .btn-ico { background: var(--grad); color: #fff; }
+
+    /* footer */
+    footer { margin-top: 96px; padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .credit { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .credit img { width: 18px; height: 18px; border-radius: 4px; }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+    .foot nav a:hover { color: var(--text); }
+
+    /* toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 60; width: min(560px, calc(100% - 32px));
+      display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px;
+      background: rgba(23, 24, 33, 0.96); border: 1px solid var(--line-2); box-shadow: 0 24px 60px -12px rgba(0,0,0,.8);
+      transform: translate(-50%, 140%); opacity: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s ease;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .toast-ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .toast b { display: block; font-weight: 650; }
+    .toast p { margin-top: 3px; color: var(--text-2); font-size: 14px; }
+    .toast-x { margin-left: auto; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+    .toast-x:hover { background: rgba(255,255,255,.06); color: var(--text); }
+
+    /* reveal on scroll (only when JS is running) */
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js [data-reveal].in { opacity: 1; transform: none; }
+
+    /* ------------------------------------------------ responsive */
+    @media (max-width: 1040px) {
+      .proof-list { grid-template-columns: repeat(2, 1fr); }
+      .hood { grid-template-columns: repeat(2, 1fr); }
+      .split { grid-template-columns: 1fr; gap: 40px; }
+      .fx-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-inner > .btn { margin-left: auto; }
+      .bento { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .dl { padding: 32px 24px; }
+      .dl-options, .dl-foot { grid-template-columns: 1fr; }
+      .free-badge { width: 116px; height: 116px; top: -58px; }
+      .free-badge-core { width: 66px; height: 66px; }
+      .free-badge-core .i { width: 18px; height: 18px; }
+      .free-badge-core b { font-size: 12.5px; }
+      .free-badge-ring text { font-size: 15px; }
+    }
+    @media (max-width: 640px) {
+      :root { --gutter: 16px; }
+      .nav .logo .psr-mark { font-size: 26px; }
+      .nav .logo-text { padding-left: 10px; }
+      .hero { padding-top: 116px; }
+      .btn-xl { width: 100%; justify-content: flex-start; }
+      .btn-ghost.btn-xl { justify-content: center; height: 52px; }
+      .cta-row { width: 100%; }
+      .hero-stage { margin-top: 64px; }
+      .stage { padding: 6px; border-radius: 16px; }
+      .studio { border-radius: 11px; }
+      .rec-pill { top: 12px; left: 12px; padding: 5px 7px; gap: 6px; font-size: 9px; border-radius: 7px; }
+      .rec-dot { width: 7px; height: 7px; }
+      .vf { width: 14px; height: 14px; border-width: 2px; }
+      .vf-tr { top: 10px; right: 10px; } .vf-bl { bottom: 10px; left: 10px; } .vf-br { bottom: 10px; right: 10px; }
+      .controlbar { bottom: -22px; padding: 5px; border-radius: 12px; }
+      .controlbar .cb-time { font-size: 12px; padding: 0 8px 0 6px; }
+      .controlbar .cb-btn { width: 30px; height: 30px; border-radius: 9px; }
+      .controlbar .cb-btn .i { width: 15px; height: 15px; }
+      .free-badge { width: 96px; height: 96px; top: -50px; right: 0; }
+      .free-badge-core { width: 54px; height: 54px; }
+      .free-badge-core .i { width: 16px; height: 16px; }
+      .free-badge-core b { font-size: 11px; }
+      .proof { padding-top: 80px; }
+      .proof-list, .hood, .fx-grid { grid-template-columns: 1fr; }
+      .ticks.two { grid-template-columns: 1fr; }
+      section.block { padding-top: 88px; }
+      .card { padding: 22px; }
+      .stat { padding: 32px 12px; }
+      .keyrow { padding: 14px; }
+      .keyrow > span .i { display: none; }
+      .dl { padding: 28px 18px; border-radius: 22px; }
+      .dl-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .psr-tile { width: 66px; height: 66px; border-radius: 16px; }
+      .psr-tile .psr-mark { font-size: 23px; }
+      .ribbon { top: 22px; right: -62px; font-size: 11px; }
+      .opt { padding: 20px; }
+      .final { margin-top: 96px; }
+      .final-box { padding: 56px 20px; border-radius: 24px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 400px) {
+      .nav .logo-text { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js [data-reveal] { opacity: 1; transform: none; }
+      .keys { opacity: 1; transform: translateX(-50%); }
+      .cursor { left: 40%; top: 40.5%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- icon sprite (same line icons as the PSR app) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
+      <symbol id="i-region" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7.5" y="7.5" width="9" height="9" rx="1" stroke-dasharray="2 2"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-shot" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 4 7 17 2.5-7.5L21 11z"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M8 16h8"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+      <symbol id="i-ripple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="10.5" opacity=".5"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.5a1.5 1.5 0 0 0-1.1 2.5A2 2 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/></symbol>
+      <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 8l5 5M22 8l-5 5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 21c3-1 5-3 7-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-2 2-4 4-4 8z"/></symbol>
+      <symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/></symbol>
+      <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></symbol>
+      <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================================================== NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="PSR, Pro Screen Recorder by RedRope: home">
+        <span class="psr-mark">PSR</span>
+        <span class="logo-text">
+          <span class="logo-name">Pro Screen Recorder</span>
+          <span class="logo-by">by <img src="assets/redrope_logo.png" width="14" height="14" alt="" /><b>RedRope</b></span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#hotkeys">Hotkeys</a>
+        <a href="#under-the-hood">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#download">
+        <svg class="i"><use href="#i-download"/></svg>Free Download
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================== HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-copy">
+        <a class="eyebrow" href="#download">
+          <span class="free-tag">FREE DOWNLOAD</span>
+          <span>PSR 1.0.0 for Windows</span>
+          <svg class="i"><use href="#i-arrow"/></svg>
+        </a>
+
+        <h1>Pro screen recording. <span class="grad-text">Actually free.</span></h1>
+
+        <p class="lede">
+          No watermark. No time limit. No account. Record your screen in 4K at 60&nbsp;fps with system audio,
+          mic, webcam and smart zoom, then trim and export in the built-in editor. Everything runs on your PC.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary btn-xl" href="downloads/PSR-Setup-1.0.0.exe" download data-download>
+            <span class="btn-ico"><svg class="i"><use href="#i-download"/></svg></span>
+            <span class="btn-text"><strong>Free Download</strong><small>Windows 10 &amp; 11 · 64-bit · 138&nbsp;MB</small></span>
+          </a>
+          <a class="btn btn-ghost btn-xl" href="#features">See what's inside</a>
+        </div>
+
+        <div class="meta">
+          <span><svg class="i"><use href="#i-check"/></svg>Free forever</span>
+          <span><svg class="i"><use href="#i-check"/></svg>No sign-up</span>
+          <span><svg class="i"><use href="#i-check"/></svg>MIT licensed</span>
+        </div>
+
+        <p class="os-note" id="osNote" hidden>
+          <svg class="i"><use href="#i-info"/></svg>
+          <span>PSR runs on Windows 10 and 11. Open this page on your Windows PC to install it.</span>
+        </p>
+      </div>
+
+      <div class="wrap hero-stage">
+        <a class="free-badge" href="downloads/PSR-Setup-1.0.0.exe" download data-download aria-label="Free download for Windows">
+          <svg class="free-badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="badgeCircle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="99"/>
+            <text><textPath href="#badgeCircle" textLength="450" lengthAdjust="spacing">FREE DOWNLOAD ● NO WATERMARK ● NO LIMITS ●</textPath></text>
+          </svg>
+          <span class="free-badge-core" aria-hidden="true">
+            <svg class="i"><use href="#i-download"/></svg>
+            <b>FREE</b>
+          </span>
+        </a>
+
+        <div class="stage" aria-hidden="true">
+          <div class="studio">
+            <div class="zoom">
+              <div class="screen">
+                <div class="win-bar"><i></i><i></i><i></i><span>greet.js — tutorial</span></div>
+                <div class="win-body">
+                  <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</div>
+<div class="code"><span class="c">// Part 3: looping over an array</span>
+<span class="k">function</span> <span class="f">greet</span>(name) {
+  <span class="k">return</span> <span class="s">`Hello, ${name}!`</span>;
+}
+
+<span class="hl"><span class="k">const</span> users = [<span class="s">'Ada'</span>, <span class="s">'Linus'</span>, <span class="s">'Grace'</span>];</span>
+users.<span class="f">forEach</span>(u =&gt; console.<span class="f">log</span>(<span class="f">greet</span>(u)));
+
+<span class="c">// → Hello, Ada!</span></div>
+                </div>
+              </div>
+              <span class="ripple"></span>
+              <span class="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.6L9.5 19z"/></svg></span>
+            </div>
+            <div class="cam"></div>
+            <div class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></div>
+          </div>
+          <span class="vf vf-tr"></span><span class="vf vf-bl"></span><span class="vf vf-br"></span>
+          <div class="rec-pill"><span class="rec-dot"></span>REC <span class="tc" data-tc="long">00:00:07</span></div>
+          <div class="controlbar">
+            <span class="cb-time"><span class="rec-dot"></span><span data-tc="short">00:07</span></span>
+            <span class="cb-sep"></span>
+            <span class="cb-btn"><svg class="i"><use href="#i-pause"/></svg></span>
+            <span class="cb-btn cb-stop"><svg class="i"><use href="#i-stop"/></svg></span>
+            <span class="cb-btn"><svg class="i"><use href="#i-mic"/></svg></span>
+            <span class="cb-btn"><svg class="i"><use href="#i-edit"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== NO CATCH -->
+    <section class="proof" aria-label="What free means">
+      <ul class="wrap proof-list">
+        <li data-reveal>
+          <span class="proof-ico"><svg class="i"><use href="#i-check"/></svg></span>
+          <div><b>No watermark</b><span>Your video comes out clean. A text watermark is there only if you add one.</span></div>
+        </li>
+        <li data-reveal>
+          <span class="proof-ico"><svg class="i"><use href="#i-infinity"/></svg></span>
+          <div><b>No time limit</b><span>Recordings stream to disk, so you can record for as long as you need.</span></div>
+        </li>
+        <li data-reveal>
+          <span class="proof-ico"><svg class="i"><use href="#i-user-x"/></svg></span>
+          <div><b>No account</b><span>No sign-up, no email, no login screen. Install it and press record.</span></div>
+        </li>
+        <li data-reveal>
+          <span class="proof-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+          <div><b>100% local</b><span>Everything runs on your PC. Recordings are saved straight to your disk.</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================================================== FEATURES -->
+    <section class="block" id="features">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Features</span>
+          <h2>Everything paid recorders charge for. <span class="grad-text">Free.</span></h2>
+          <p>Capture, studio effects, live drawing, screenshots and an editor, in one small Windows app.</p>
+        </div>
+
+        <div class="bento">
+          <!-- Capture -->
+          <article class="card wide" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-monitor"/></svg></span>
+            <h3>Any screen, any window, any region</h3>
+            <ul class="ticks two">
+              <li>Full screen on any monitor, a single window, or a custom region with move and resize handles</li>
+              <li>Up to 60 fps at native resolution, 4K included, with optional downscaling</li>
+              <li>Hardware-accelerated H.264, with a software fallback</li>
+              <li>Pixel-exact presets like 1920×1080 and 1080×1920 for Shorts, TikTok and Reels</li>
+            </ul>
+            <div class="chips">
+              <span class="chip-label">Aspect ratios</span>
+              <span class="chip on">16:9</span><span class="chip">9:16</span><span class="chip">1:1</span><span class="chip">4:3</span><span class="chip">21:9</span>
+              <span class="chip-label">Output</span>
+              <span class="chip on">MP4</span><span class="chip">WebM</span><span class="chip">MKV</span><span class="chip">GIF</span>
+            </div>
+          </article>
+
+          <!-- Audio -->
+          <article class="card" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-mic"/></svg></span>
+            <h3>System audio + mic, mixed live</h3>
+            <ul class="ticks">
+              <li>Record what your PC plays and your voice together</li>
+              <li>Separate volume controls, 0–200%</li>
+              <li>Noise suppression and echo cancellation</li>
+              <li>Live level meter, and mute while recording</li>
+            </ul>
+            <div class="meter" aria-hidden="true">
+              <i style="animation-delay:-.1s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-1s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.55s"></i><i style="animation-delay:-.95s"></i><i style="animation-delay:-.35s"></i>
+            </div>
+          </article>
+
+          <!-- Screenshots -->
+          <article class="card" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-shot"/></svg></span>
+            <h3>Screenshots in one key</h3>
+            <ul class="ticks">
+              <li>Full screen, or snip any region</li>
+              <li>Saved as PNG and copied to your clipboard</li>
+              <li>Save any frame of a recording as a PNG, too</li>
+            </ul>
+            <div class="chips" style="gap:12px 18px">
+              <span class="combo"><kbd>Alt</kbd>+<kbd>F12</kbd></span>
+              <span class="combo"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd></span>
+            </div>
+          </article>
+
+          <!-- Studio effects -->
+          <article class="card wide" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-sparkles"/></svg></span>
+            <h3>Studio effects, built into the video</h3>
+            <p>Look edited without opening an editor.</p>
+            <div class="fx-grid">
+              <div class="fx"><svg class="i"><use href="#i-camera"/></svg><b>Webcam overlay</b><span>Circle, rounded or square, in any corner, three sizes.</span></div>
+              <div class="fx"><svg class="i"><use href="#i-zoom"/></svg><b>Smart zoom</b><span>Zooms where you click and follows your cursor.</span></div>
+              <div class="fx"><svg class="i"><use href="#i-ripple"/></svg><b>Click ripples</b><span>Left, right and middle clicks in different colours.</span></div>
+              <div class="fx"><svg class="i"><use href="#i-pointer"/></svg><b>Cursor spotlight</b><span>Keep viewers' eyes on what matters.</span></div>
+              <div class="fx"><svg class="i"><use href="#i-keyboard"/></svg><b>Keystroke display</b><span>Shows shortcuts like Ctrl + S as you press them.</span></div>
+              <div class="fx"><svg class="i"><use href="#i-palette"/></svg><b>Studio background</b><span>Frames your capture on a gradient. Six presets.</span></div>
+            </div>
+          </article>
+
+          <!-- Library & editor -->
+          <article class="card wide" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-scissors"/></svg></span>
+            <h3>Library and editor included</h3>
+            <ul class="ticks two">
+              <li>Thumbnails, search and filters for videos, GIFs and screenshots</li>
+              <li>Trim on a filmstrip timeline with drag handles or the I/O keys</li>
+              <li>Export to MP4, WebM, GIF or MP3, at 0.5× to 4× speed</li>
+              <li>Your original file is never overwritten</li>
+            </ul>
+            <div class="filmstrip" aria-hidden="true">
+              <i></i><i></i>
+              <span class="trim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="playhead"></span></span>
+              <i></i><i></i><i></i>
+            </div>
+          </article>
+
+          <!-- While recording -->
+          <article class="card" data-reveal>
+            <span class="card-ico"><svg class="i"><use href="#i-pen"/></svg></span>
+            <h3>Draw, pause and stay in control</h3>
+            <ul class="ticks">
+              <li>Floating control bar, hidden from the recording</li>
+              <li>Draw on screen with pen, highlighter, arrows, shapes and text</li>
+              <li>Countdown, auto-stop and scheduled recordings</li>
+              <li>Global hotkeys and a tray menu</li>
+            </ul>
+            <div class="swatches" aria-hidden="true">
+              <i style="background:#ff3b5c"></i><i style="background:#ffd84d"></i><i style="background:#34d399"></i><i style="background:#60a5fa"></i><i style="background:#fff"></i>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== STATS -->
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap stats-grid">
+        <div class="stat" data-reveal><b class="grad-text">60 fps</b><span>Smooth, constant frame rate</span></div>
+        <div class="stat" data-reveal><b class="grad-text">4K</b><span>Native resolution capture</span></div>
+        <div class="stat" data-reveal><b class="grad-text">4</b><span>Formats: MP4, WebM, MKV, GIF</span></div>
+        <div class="stat" data-reveal><b class="grad-text">$0</b><span>Today, tomorrow, forever</span></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== HOTKEYS -->
+    <section class="block" id="hotkeys">
+      <div class="wrap split">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Hotkeys</span>
+          <h2>Start recording without leaving your app</h2>
+          <p>Global hotkeys work even while PSR is minimized, so you can start, pause and draw without switching windows.</p>
+          <p class="note">Change any of them in <b>Settings → Global hotkeys</b>.</p>
+        </div>
+        <div class="keylist" data-reveal>
+          <div class="keyrow"><span><svg class="i"><use href="#i-record"/></svg>Start / stop recording</span><span class="combo"><kbd>Alt</kbd>+<kbd>F9</kbd></span></div>
+          <div class="keyrow"><span><svg class="i"><use href="#i-pause"/></svg>Pause / resume</span><span class="combo"><kbd>Alt</kbd>+<kbd>F10</kbd></span></div>
+          <div class="keyrow"><span><svg class="i"><use href="#i-pen"/></svg>Draw on screen</span><span class="combo"><kbd>Alt</kbd>+<kbd>F11</kbd></span></div>
+          <div class="keyrow"><span><svg class="i"><use href="#i-shot"/></svg>Screenshot (full screen)</span><span class="combo"><kbd>Alt</kbd>+<kbd>F12</kbd></span></div>
+          <div class="keyrow"><span><svg class="i"><use href="#i-region"/></svg>Screenshot (region)</span><span class="combo"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== UNDER THE HOOD -->
+    <section class="block" id="under-the-hood">
+      <div class="wrap">
+        <div class="section-head center" data-reveal>
+          <span class="kicker">Under the hood</span>
+          <h2>Built to stay smooth, even on long takes</h2>
+          <p>Free doesn't mean flimsy. PSR's capture engine is designed for steady frame rates, low memory use and no lost recordings.</p>
+        </div>
+        <div class="hood">
+          <article class="card" data-reveal>
+            <span class="num">01</span>
+            <h3>Zero-copy video</h3>
+            <p>Captured frames go straight to the hardware encoder. Nothing is redrawn per frame, so 1080p60 holds a steady 60 fps.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="num">02</span>
+            <h3>Constant frame rate</h3>
+            <p>Frames land on an exact grid, every 16.7 ms at 60 fps, so playback is smooth even when capture is uneven.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="num">03</span>
+            <h3>Smooth from frame one</h3>
+            <p>The encoder is warmed up before you hit record, so there's no stutter at the start of your video.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="num">04</span>
+            <h3>Crash-safe</h3>
+            <p>Video is written to disk every 500 ms. If your PC crashes, the recording is recovered the next time you open PSR.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== DOWNLOAD -->
+    <section class="block" id="download">
+      <div class="wrap">
+        <div class="section-head center" data-reveal>
+          <span class="kicker">Download</span>
+          <h2>Get PSR for <span class="grad-text">free</span></h2>
+          <p>No trial, no paid tier, no catch. Pick the installer or the portable version.</p>
+        </div>
+
+        <div class="dl" data-reveal>
+          <span class="ribbon" aria-hidden="true">FREE</span>
+          <div class="dl-head">
+            <span class="psr-tile" aria-hidden="true"><span class="psr-mark">PSR</span></span>
+            <div>
+              <h3>Pro Screen Recorder 1.0.0</h3>
+              <p><span class="free-tag">FREE DOWNLOAD</span><span>by RedRope · Windows 10 &amp; 11 · 64-bit</span></p>
+            </div>
+          </div>
+
+          <div class="dl-options">
+            <div class="opt rec">
+              <div class="opt-top"><h4>Installer</h4><span class="opt-tag">Recommended</span></div>
+              <p class="fname">PSR-Setup-1.0.0.exe · 138 MB</p>
+              <ul class="ticks">
+                <li>Adds Start menu and desktop shortcuts</li>
+                <li>Choose where to install it</li>
+                <li>Uninstall any time from Windows Settings</li>
+              </ul>
+              <a class="btn btn-primary btn-xl" href="downloads/PSR-Setup-1.0.0.exe" download data-download>
+                <span class="btn-ico"><svg class="i"><use href="#i-download"/></svg></span>
+                <span class="btn-text"><strong>Free Download</strong><small>Installer (.exe) · 138 MB</small></span>
+              </a>
+              <details class="hash">
+                <summary>Verify SHA-256 checksum</summary>
+                <div class="hash-box">
+                  <code>7c3c698de2bbbc103ffd390d3cf620220bb2cee70878766165ecc20f2a0e5659</code>
+                  <button class="copy" type="button" data-copy="7c3c698de2bbbc103ffd390d3cf620220bb2cee70878766165ecc20f2a0e5659">Copy</button>
+                </div>
+              </details>
+            </div>
+
+            <div class="opt">
+              <div class="opt-top"><h4>Portable</h4><span class="opt-tag alt">No install</span></div>
+              <p class="fname">PSR-1.0.0-portable.exe · 126 MB</p>
+              <ul class="ticks">
+                <li>Runs without installing anything</li>
+                <li>Keep it on a USB stick or in any folder</li>
+                <li>Delete the file to remove it</li>
+              </ul>
+              <a class="btn btn-ghost btn-xl" href="downloads/PSR-1.0.0-portable.exe" download data-download>
+                <svg class="i"><use href="#i-download"/></svg>Download portable .exe
+              </a>
+              <details class="hash">
+                <summary>Verify SHA-256 checksum</summary>
+                <div class="hash-box">
+                  <code>fef2849c8e14eed3e7938098f64a87983f6193962ca01a04eea869667e032097</code>
+                  <button class="copy" type="button" data-copy="fef2849c8e14eed3e7938098f64a87983f6193962ca01a04eea869667e032097">Copy</button>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="dl-foot">
+            <div><svg class="i"><use href="#i-monitor"/></svg><span><b>Requirements</b>Windows 10 or 11, 64-bit</span></div>
+            <div><svg class="i"><use href="#i-cpu"/></svg><span><b>Fast on most PCs</b>Uses your GPU's H.264 encoder when available</span></div>
+            <div><svg class="i"><use href="#i-shield"/></svg><span><b>SmartScreen warning?</b>Click <em>More info</em> → <em>Run anyway</em>. <a href="#faq-smartscreen" style="color:var(--accent-2)">Why?</a></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== FAQ -->
+    <section class="block" id="faq">
+      <div class="wrap">
+        <div class="section-head center" data-reveal>
+          <span class="kicker">FAQ</span>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq">
+          <details data-reveal open>
+            <summary>Is PSR really free?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>Yes. PSR is MIT-licensed and free forever. There's no trial, no paid tier, no watermark, no recording time limit and no account to create.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Does it upload my recordings anywhere?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>No. Everything runs locally on your PC, and recordings are saved straight to your disk. You decide where they go from there.</p></div>
+          </details>
+          <details data-reveal id="faq-smartscreen">
+            <summary>Windows says "Windows protected your PC". Is it safe?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer">
+              <p>The PSR installer isn't code-signed yet, so Windows SmartScreen shows this warning for it, as it does for many new apps. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+              <p>To check that your download hasn't been altered, compare its SHA-256 checksum with the one in the download section. In PowerShell: <code>Get-FileHash .\PSR-Setup-1.0.0.exe</code></p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>Should I pick the installer or the portable version?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>Most people should use the installer: it adds Start menu and desktop shortcuts and can be uninstalled from Windows Settings. The portable version is a single .exe that runs without installing, which is handy on a USB stick or a PC where you can't install software.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>What happens if my PC crashes while recording?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>PSR writes your recording to disk every 500 ms while you record. If something crashes, the leftover files are recovered automatically the next time you open the app.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Which formats can I record and export?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>Record to MP4, WebM (VP9), MKV or GIF at Low, Medium, High or Ultra quality. From the editor, export to MP4, WebM, a palette-optimized GIF, or MP3 audio, with speed from 0.5× to 4×, resizing, and audio removal.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Can it record system sound and my microphone at the same time?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer"><p>Yes. System audio and your mic are mixed live, each with its own volume control. Noise suppression and echo cancellation are built in for the mic.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== FINAL CTA -->
+    <section class="final">
+      <div class="wrap">
+        <div class="final-box" data-reveal>
+          <span class="final-rec" aria-hidden="true"></span>
+          <h2>Hit record. It's free.</h2>
+          <p>Download PSR and make your first recording in under a minute. No account, no watermark, no time limit.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-xl" href="downloads/PSR-Setup-1.0.0.exe" download data-download>
+              <span class="btn-ico"><svg class="i"><use href="#i-download"/></svg></span>
+              <span class="btn-text"><strong>Free Download</strong><small>Windows 10 &amp; 11 · 138 MB</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="logo" href="#top" aria-label="PSR, Pro Screen Recorder: back to top">
+        <span class="psr-mark">PSR</span>
+        <span class="logo-text"><span class="logo-name">Pro Screen Recorder</span><span class="logo-by">Free screen recorder for Windows</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#hotkeys">Hotkeys</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="credit">© <span id="year">2026</span> <img src="assets/redrope_logo.png" width="18" height="18" alt="RedRope logo" /><b>RedRope</b> · Free forever · MIT License</p>
+    </div>
+  </footer>
+
+  <!-- download toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-ico"><svg class="i"><use href="#i-download"/></svg></span>
+    <div>
+      <b>Your free download has started</b>
+      <p>Open the .exe when it finishes. If Windows SmartScreen appears, click <b>More info</b> → <b>Run anyway</b>.</p>
+    </div>
+    <button class="toast-x" type="button" aria-label="Close"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal-on-scroll (content stays visible if IntersectionObserver is unavailable)
+      if ('IntersectionObserver' in window && !reduce) {
+        root.classList.add('js');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+      }
+
+      // Nav background once the page scrolls
+      var nav = document.getElementById('nav');
+      var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Ticking recording timer in the hero mock
+      var tcLong = document.querySelector('[data-tc="long"]');
+      var tcShort = document.querySelector('[data-tc="short"]');
+      var t0 = Date.now() - 7000;
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      setInterval(function () {
+        var s = Math.floor((Date.now() - t0) / 1000);
+        var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
+        if (tcLong) tcLong.textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
+        if (tcShort) tcShort.textContent = pad(m + h * 60) + ':' + pad(sec);
+      }, 500);
+
+      // PSR is Windows-only: tell visitors on other systems
+      var ua = navigator.userAgent || '';
+      if (!/Windows/i.test(ua)) {
+        var note = document.getElementById('osNote');
+        if (note) note.hidden = false;
+      }
+
+      // "Download started" toast
+      var toast = document.getElementById('toast');
+      var hideTimer;
+      var showToast = function () {
+        toast.classList.add('show');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 9000);
+      };
+      document.querySelectorAll('[data-download]').forEach(function (a) {
+        a.addEventListener('click', showToast);
+      });
+      toast.querySelector('.toast-x').addEventListener('click', function () {
+        toast.classList.remove('show');
+      });
+
+      // Copy checksum buttons
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var done = function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {});
+          } else {
+            var r = document.createRange();
+            r.selectNodeContents(btn.previousElementSibling);
+            var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          }
+        });
+      });
+
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
