@@ -1,4 +1,4 @@
-/* FreeSR - main window logic */
+/* PSR - main window logic */
 (() => {
   'use strict';
   const api = window.freesr;
@@ -12,7 +12,7 @@
     info: null,
     page: 'record',
     sources: [],
-    sourcesLoading: false,
+    sourcesLoad: null, // the running load: { mode, promise }
     rec: 'idle',
     recInfo: null,
     recTimer: null,
@@ -127,7 +127,12 @@
       };
       const onKey = (e) => {
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(null); }
-        if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); finish(inp ? inp.value : true); }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (document.activeElement === cancel) finish(null);
+          else finish(inp ? inp.value : true);
+        }
       };
       ok.onclick = () => finish(inp ? inp.value : true);
       cancel.onclick = () => finish(null);
@@ -149,7 +154,7 @@
     if ((p === 'audio.mic' && S.settings.audio.mic) || (p === 'webcam.enabled' && S.settings.webcam.enabled)) loadDevices();
     if (p.startsWith('audio.')) refreshMicPreview();
     if (p.startsWith('webcam.')) refreshCamPreview();
-    if (p === 'capture.mode') { renderMode(); S.sources = []; renderSources(); loadSources(); }
+    if (p === 'capture.mode') { S.sources = []; loadSources(); renderMode(); renderSources(); }
     applyConditionals();
     updateDataVals();
   }
@@ -229,6 +234,7 @@
   function nav(page) {
     if (!['record', 'library', 'settings'].includes(page)) return;
     S.page = page;
+    stopHotkeyCapture();
     $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
     $$('.page').forEach((p) => p.classList.toggle('active', p.id === `page-${page}`));
     if (page === 'library') loadLibrary();
@@ -244,21 +250,28 @@
     if (!S.sources.length) renderSources();
   }
 
-  async function loadSources(silent = false) {
-    if (S.sourcesLoading) return;
-    S.sourcesLoading = true;
+  // Loads for the same mode are shared; changing the mode starts a new one right away
+  // and the result of the old one is ignored.
+  function loadSources(silent = false) {
     const mode = S.settings.capture.mode;
+    if (!S.sourcesLoad || S.sourcesLoad.mode !== mode) {
+      S.sourcesLoad = { mode };
+      S.sourcesLoad.promise = fetchSources(S.sourcesLoad, silent);
+    }
+    return S.sourcesLoad.promise;
+  }
+  async function fetchSources(load, silent) {
     try {
-      const list = await api.invoke('sources:get', { types: [mode === 'window' ? 'window' : 'screen'], thumbWidth: 480 });
-      if (S.settings.capture.mode !== mode) return;
+      const list = await api.invoke('sources:get', { types: [load.mode === 'window' ? 'window' : 'screen'], thumbWidth: 480 });
+      if (S.sourcesLoad !== load) return;
+      S.sourcesLoad = null;
       S.sources = list.filter((s) => s.name);
-      S.sourcesLoading = false;
       $('#sources').dataset.loaded = '1';
       renderSources();
     } catch (e) {
+      if (S.sourcesLoad !== load) return;
+      S.sourcesLoad = null;
       if (!silent) toast(`Could not list capture sources: ${e.message}`, 'error');
-    } finally {
-      S.sourcesLoading = false;
     }
   }
 
@@ -296,7 +309,7 @@
     grid.dataset.ids = ids;
     grid.innerHTML = '';
     if (!S.sources.length) {
-      grid.innerHTML = `<div class="empty-note">${mode === 'window' && !S.sourcesLoading && grid.dataset.loaded ? 'No windows found' : 'Loading...'}</div>`;
+      grid.innerHTML = `<div class="empty-note">${mode === 'window' && !S.sourcesLoad && grid.dataset.loaded ? 'No windows found' : 'Loading...'}</div>`;
       return;
     }
     S.sources.forEach((s, i) => {
@@ -568,7 +581,6 @@
     if (S.rec !== 'idle') return;
     if (S.schedule) cancelSchedule(true);
     setRecState('preparing');
-    let minimized = false;
     try {
       const cfg = await buildConfig();
       if (!cfg) { setRecState('idle'); return; }
@@ -578,7 +590,7 @@
       prep.warnings.forEach((w) => toast(w, 'warn'));
       S.recCfg = cfg;
       S.recInfo = buildInfo(cfg);
-      minimized = !!S.settings.behavior.minimizeOnStart;
+      const minimized = !!S.settings.behavior.minimizeOnStart;
       const go = await api.invoke('rec:before-start', {
         countdown: cfg.format === 'gif' && S.settings.capture.countdown > 3 ? 3 : S.settings.capture.countdown,
         displayId: cfg.display ? cfg.display.id : null, region: cfg.region, minimize: minimized, info: S.recInfo,
@@ -596,7 +608,7 @@
     } catch (e) {
       console.error(e);
       try { await engine.cancel(); } catch { /* ignore */ }
-      setRecState('idle', { restore: minimized });
+      setRecState('idle', { restore: 'error' });
       toast(friendlyError(e), 'error');
       refreshMicPreview();
       refreshCamPreview();
@@ -671,7 +683,7 @@
     const def = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     const v = await dialog({
       title: 'Schedule a recording',
-      html: '<p>FreeSR will start recording automatically at this time with your current settings. Keep the app running (it can sit in the tray).</p>',
+      html: '<p>PSR will start recording automatically at this time with your current settings. Keep the app running (it can sit in the tray).</p>',
       input: { type: 'time', value: def }, okText: 'Schedule',
     });
     if (!v) return;
@@ -823,6 +835,7 @@
       const [btn, clear] = $$('button', row);
       btn.onclick = () => captureHotkey(k, btn);
       clear.onclick = async () => {
+        stopHotkeyCapture();
         const res = await api.invoke('settings:set', { hotkeys: { [k]: '' } });
         S.settings = res.settings;
         renderHotkeys(res.hotkeyFailures);
@@ -854,12 +867,35 @@
     if (!mods.length && !/^F\d+$/.test(key) && key !== 'PrintScreen') return { partial: '', needsModifier: true };
     return { accel: [...mods, key].join('+') };
   }
+  let hkCapture = null; // only one button listens for keys at a time
+  function stopHotkeyCapture() {
+    if (!hkCapture || hkCapture.finishing) return;
+    hkCapture.abort();
+    api.invoke('hotkeys:suspend', false);
+  }
   async function captureHotkey(k, btn) {
-    if (btn.classList.contains('capturing')) return;
-    await api.invoke('hotkeys:suspend', true);
+    if (hkCapture && (hkCapture.btn === btn || hkCapture.finishing)) return;
+    if (hkCapture) hkCapture.abort();
+    const label = btn.textContent;
+    const cap = {
+      btn,
+      finishing: false,
+      abort() {
+        window.removeEventListener('keydown', onKey, true);
+        btn.classList.remove('capturing');
+        btn.textContent = label;
+        hkCapture = null;
+      },
+    };
+    hkCapture = cap;
     btn.classList.add('capturing');
     btn.textContent = 'Press keys... (Esc cancels)';
-    const finish = async (accel) => {
+    await api.invoke('hotkeys:suspend', true);
+    if (hkCapture !== cap) return; // another button was clicked meanwhile
+    window.addEventListener('keydown', onKey, true);
+
+    async function finish(accel) {
+      cap.finishing = true;
       window.removeEventListener('keydown', onKey, true);
       btn.classList.remove('capturing');
       if (accel) {
@@ -867,26 +903,26 @@
         S.settings = res.settings;
       }
       const failures = await api.invoke('hotkeys:suspend', false);
+      hkCapture = null;
       renderHotkeys(failures || []);
       renderHotkeyHints();
       if (accel && failures && failures.includes(k)) toast(`${accel} is already used by another app. Try a different combination.`, 'warn');
-    };
-    const onKey = (e) => {
+    }
+    function onKey(e) {
       e.preventDefault();
       e.stopPropagation();
       if (e.key === 'Escape' && !e.ctrlKey && !e.altKey && !e.shiftKey) { finish(null); return; }
       const r = accelFromEvent(e);
       if (r.accel) finish(r.accel);
       else btn.textContent = r.needsModifier ? 'Add Ctrl, Alt or Shift' : r.partial ? `${r.partial} + ...` : 'Press keys...';
-    };
-    window.addEventListener('keydown', onKey, true);
+    }
   }
 
   /* ------------------------------------------------------------- about */
   function renderAbout() {
     const i = S.info;
     const missing = [!i.ffmpeg && 'ffmpeg missing', !i.hooks && 'input hooks unavailable'].filter(Boolean);
-    $('#aboutGrid').textContent = `FreeSR ${i.version}${missing.length ? ` · ${missing.join(', ')}` : ''}`;
+    $('#aboutGrid').textContent = `PSR ${i.version}${missing.length ? ` · ${missing.join(', ')}` : ''}`;
   }
 
   /* ------------------------------------------------------------- binding */
@@ -922,6 +958,7 @@
     });
     $$('[data-open-folder]').forEach((b) => { b.onclick = () => api.invoke('library:open-folder', b.dataset.openFolder); });
     $('#resetSettings').onclick = async () => {
+      stopHotkeyCapture();
       const ok = await dialog({ title: 'Reset all settings?', html: '<p>Your recordings are not touched. Only preferences go back to their defaults.</p>', okText: 'Reset', danger: true });
       if (!ok) return;
       S.settings = await api.invoke('settings:reset');
@@ -990,7 +1027,7 @@
         webcamOnScreen: t.fakeCam ? { deviceId: 'selftest-no-such-camera', shape: 'circle', size: 'small', position: 'bottom-right', mirror: true, border: true } : null,
         systemAudio: t.format !== 'gif', systemVolume: 100, mic: false, webcam: null,
         fx: t.ripplesOnly ? { cursorHighlight: false, clickRipples: true, keystrokes: false, smartZoom: false, zoomLevel: 2 } : { cursorHighlight: t.fx, clickRipples: t.fx, keystrokes: t.fx, smartZoom: t.fx, zoomLevel: 2 },
-        background: t.background || 'none', watermark: t.fx && !t.ripplesOnly ? 'FreeSR self-test' : '', watermarkPos: 'top-right', trace: true,
+        background: t.background || 'none', watermark: t.fx && !t.ripplesOnly ? 'PSR self-test' : '', watermarkPos: 'top-right', trace: true,
       };
       const prep = await engine.prepare(cfg);
       S.recCfg = cfg;

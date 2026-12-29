@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "PSR - Pro Screen Recorder for Windows",
   "main": "src/main/main.js",
-  "author": "FreeSR",
+  "author": "RedRope",
   "license": "MIT",
   "private": true,
   "scripts": {

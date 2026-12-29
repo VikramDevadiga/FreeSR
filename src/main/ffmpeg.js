@@ -127,9 +127,12 @@ const VP9 = ['-c:v', 'libvpx-vp9', '-crf', '32', '-b:v', '0', '-row-mt', '1', '-
  */
 async function finalizeRecording(parts, finalPath, { format, durationMs, gif = {} } = {}, onProgress) {
   const vIn = parts.video || parts.main;
-  const aIn = parts.audio || null;
+  let aIn = parts.audio || null;
   const vInfo = (await probe(vIn)) || {};
   const aInfo = aIn ? (await probe(aIn)) || {} : null;
+  // A stream that holds only its header (no sound ever arrived) must not fail the whole save.
+  // Anything bigger that can't be read still fails, so the raw files are kept.
+  if (aIn && !aInfo.acodec && fs.statSync(aIn).size < 1024) aIn = null;
   const v = (vInfo.vcodec || '').toLowerCase();
   const a = ((aIn ? aInfo.acodec : vInfo.acodec) || '').toLowerCase();
   const hasAudio = !!a;

@@ -1,6 +1,6 @@
 'use strict';
 /*
- * FreeSR - main process
+ * PSR - main process
  * Windows, tray, global hotkeys, capture sources, region selection, recording
  * file streaming + finalisation, floating control bar, drawing overlay,
  * screenshots, library + export (ffmpeg).
@@ -43,11 +43,20 @@ app.commandLine.appendSwitch('disable-renderer-backgrounding');
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+const OLD_NAME_TEMPLATE = 'FreeSR {date} {time}'; // default before the app was renamed to PSR
+
+/** Default media folder. Keeps using the pre-rename "FreeSR" folder if that is where the files are. */
+function mediaDir(base) {
+  const dir = path.join(base, 'PSR');
+  const old = path.join(base, 'FreeSR');
+  return !fs.existsSync(dir) && fs.existsSync(old) ? old : dir;
+}
+
 function defaults() {
   return {
-    outputDir: path.join(app.getPath('videos'), 'FreeSR'),
-    screenshotDir: path.join(app.getPath('pictures'), 'FreeSR'),
-    fileNameTemplate: 'FreeSR {date} {time}',
+    outputDir: mediaDir(app.getPath('videos')),
+    screenshotDir: mediaDir(app.getPath('pictures')),
+    fileNameTemplate: 'PSR {date} {time}',
     theme: 'dark',
     capture: {
       mode: 'screen', sourceId: null, displayId: null, region: null,
@@ -110,7 +119,7 @@ function getScreenshotDir() {
 function sanitizeName(name) {
   return String(name || '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 180);
 }
-function makeBaseName(template, fallbackPrefix = 'FreeSR') {
+function makeBaseName(template, fallbackPrefix = 'PSR') {
   const d = new Date();
   const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const time = `${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
@@ -348,7 +357,7 @@ function selectRegion({ displayId = null, mode = 'record', imageDataUrl = null, 
       x: b.x, y: b.y, width: b.width, height: b.height,
       frame: false, transparent: true, resizable: false, movable: false, minimizable: false, maximizable: false,
       fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, hasShadow: false, show: false,
-      enableLargerThanScreen: true, title: 'FreeSR Region', webPreferences: baseWebPrefs(),
+      enableLargerThanScreen: true, title: 'PSR Region', webPreferences: baseWebPrefs(),
     });
     regionWin = win;
     win.setAlwaysOnTop(true, 'screen-saver');
@@ -393,7 +402,7 @@ function showCountdown(seconds, displayId, region) {
     const win = new BrowserWindow({
       x, y, width: S, height: S, frame: false, transparent: true, resizable: false, movable: false,
       skipTaskbar: true, alwaysOnTop: true, hasShadow: false, focusable: false, show: false,
-      title: 'FreeSR Countdown', webPreferences: baseWebPrefs(),
+      title: 'PSR Countdown', webPreferences: baseWebPrefs(),
     });
     countdownWin = win;
     win.setAlwaysOnTop(true, 'screen-saver');
@@ -472,7 +481,8 @@ ipcMain.on('rec:state', (_e, st) => {
   }
   if (st.state === 'idle' && prev !== 'idle') {
     if (mainWin) mainWin.setContentProtection(false);
-    if (st.restore && store.get().behavior.restoreAfter) showMain();
+    // an error always brings the window back, otherwise its message would go unseen
+    if (st.restore === 'error' || (st.restore && store.get().behavior.restoreAfter)) showMain();
     if (quitAfterSave) { quitAfterSave = false; setTimeout(() => app.quit(), 200); }
   }
   pushBarState();
@@ -614,7 +624,7 @@ async function recoverOrphans() {
     for (const g of groups.values()) {
       if (!g.parts.video && !g.parts.main) { Object.values(g.parts).forEach((p) => fs.unlinkSync(p)); continue; }
       const d = new Date(g.mtime);
-      const base = `FreeSR recovered ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}-${pad(d.getMinutes())}`;
+      const base = `PSR recovered ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}-${pad(d.getMinutes())}`;
       const target = uniquePath(dir, base, 'mkv');
       try {
         await ff.finalizeRecording(g.parts, target, { format: 'mkv' });
@@ -649,7 +659,7 @@ function createControlBar(info) {
   barWin = new BrowserWindow({
     x, y, width: BAR_W, height: BAR_H, frame: false, transparent: true, resizable: false, maximizable: false,
     minimizable: false, fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, hasShadow: false, show: false,
-    title: 'FreeSR Controls', webPreferences: baseWebPrefs(),
+    title: 'PSR Controls', webPreferences: baseWebPrefs(),
   });
   barWin.setAlwaysOnTop(true, 'screen-saver');
   if (store.get().behavior.hideUiFromCapture) barWin.setContentProtection(true);
@@ -730,7 +740,7 @@ function ensureOverlay() {
   overlayWin = new BrowserWindow({
     x: b.x, y: b.y, width: b.width, height: b.height, frame: false, transparent: true, resizable: false,
     movable: false, minimizable: false, maximizable: false, fullscreenable: false, skipTaskbar: true,
-    alwaysOnTop: true, hasShadow: false, show: false, enableLargerThanScreen: true, title: 'FreeSR Overlay',
+    alwaysOnTop: true, hasShadow: false, show: false, enableLargerThanScreen: true, title: 'PSR Overlay',
     webPreferences: baseWebPrefs(),
   });
   overlayWin.setAlwaysOnTop(true, 'screen-saver');
@@ -773,7 +783,7 @@ function createCamBubble(info) {
   const b = { x: Math.round(x), y: Math.round(y), width: w + pad * 2, height: h + pad * 2 };
   const win = new BrowserWindow({
     ...b, frame: false, transparent: true, resizable: false, minimizable: false, maximizable: false,
-    fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, hasShadow: false, show: false, title: 'FreeSR Camera',
+    fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, hasShadow: false, show: false, title: 'PSR Camera',
     webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false },
   });
   camWin = win;
@@ -827,7 +837,7 @@ function createRegionFrame(info) {
   const w = new BrowserWindow({
     ...b, frame: false, transparent: true, resizable: false, movable: false, focusable: false, skipTaskbar: true,
     alwaysOnTop: true, hasShadow: false, show: false, enableLargerThanScreen: true, thickFrame: false,
-    title: 'FreeSR Frame', webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: true },
+    title: 'PSR Frame', webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: true },
   });
   w.setIgnoreMouseEvents(true);
   w.setContentProtection(true);
@@ -961,7 +971,8 @@ ipcMain.handle('library:rename', async (_e, p, newName) => {
   if (!clean) throw new Error('Please enter a valid name.');
   const np = path.join(path.dirname(p), clean + path.extname(p));
   if (np === p) return { path: p, fileUrl: pathToFileURL(p).href };
-  if (fs.existsSync(np)) throw new Error('A file with that name already exists.');
+  // Windows file names ignore case, so a case-only rename "finds" the file itself
+  if (np.toLowerCase() !== p.toLowerCase() && fs.existsSync(np)) throw new Error('A file with that name already exists.');
   await fs.promises.rename(p, np);
   return { path: np, fileUrl: pathToFileURL(np).href };
 });
@@ -971,6 +982,10 @@ ipcMain.handle('library:open', (_e, p) => shell.openPath(p));
 ipcMain.handle('library:open-folder', (_e, which) => shell.openPath(which === 'screenshots' ? getScreenshotDir() : getOutputDir()));
 
 ipcMain.handle('export:run', async (_e, o) => {
+  if (o.format === 'mp3') {
+    const info = await ff.probe(o.input);
+    if (info && !info.acodec) throw new Error('This video has no audio to export as MP3.');
+  }
   if (exportJob) throw new Error('An export is already running.');
   const ext = o.format === 'mp3' ? 'mp3' : (['mp4', 'webm', 'gif'].includes(o.format) ? o.format : 'mp4');
   const dir = path.dirname(o.input);
@@ -1196,6 +1211,7 @@ if (!gotLock) {
   app.on('second-instance', () => showMain());
   app.whenReady().then(() => {
     store = new Store(path.join(app.getPath('userData'), 'settings.json'), defaults());
+    if (store.get().fileNameTemplate === OLD_NAME_TEMPLATE) store.set({ fileNameTemplate: defaults().fileNameTemplate });
     if (SELFTEST) {
       store.set({
         outputDir: path.join(SELFTEST_OUT, 'videos'), screenshotDir: path.join(SELFTEST_OUT, 'shots'),
@@ -1213,11 +1229,12 @@ if (!gotLock) {
   });
 
   app.on('before-quit', (e) => {
-    if ((rec.state === 'recording' || rec.state === 'paused') && !SELFTEST) {
-      // finish & save the current recording before quitting
+    const alive = mainWin && !mainWin.isDestroyed() && !mainWin.webContents.isCrashed();
+    if (['recording', 'paused', 'saving'].includes(rec.state) && alive && !SELFTEST) {
+      // finish & save the current recording before quitting (rec:state quits once it is idle)
       e.preventDefault();
       quitAfterSave = true;
-      sendCmd({ type: 'stop' });
+      if (rec.state !== 'saving') sendCmd({ type: 'stop' });
       return;
     }
     quitting = true;

@@ -1,4 +1,4 @@
-/* FreeSR - live screen annotation overlay (captured into the recording) */
+/* PSR - live screen annotation overlay (captured into the recording) */
 (() => {
   'use strict';
   const api = window.freesr;

@@ -1,5 +1,5 @@
 /*
- * FreeSR capture + compositing engine.
+ * PSR capture + compositing engine.
  *
  *   desktop capture ─┐
  *   webcam ──────────┼─► compositor (crop, smart zoom, studio background, cursor/click fx,

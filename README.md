@@ -1,6 +1,6 @@
-# FreeSR: free screen recorder for Windows
+# PSR (Pro Screen Recorder): free screen recorder for Windows
 
-FreeSR is a desktop screen recorder with the features paid recorders charge for. It has no watermark, no time limit and no account. Everything runs locally.
+PSR, by RedRope, is a desktop screen recorder with the features paid recorders charge for. It has no watermark, no time limit and no account. Everything runs locally.
 
 ## Features
 

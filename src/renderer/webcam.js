@@ -1,4 +1,4 @@
-/* FreeSR - on-screen webcam bubble (recorded by the screen capture itself) */
+/* PSR - on-screen webcam bubble (recorded by the screen capture itself) */
 (() => {
   'use strict';
   const q = new URLSearchParams(location.search);

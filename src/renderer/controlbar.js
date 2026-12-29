@@ -1,4 +1,4 @@
-/* FreeSR - floating recording control bar */
+/* PSR - floating recording control bar */
 (() => {
   'use strict';
   const api = window.freesr;

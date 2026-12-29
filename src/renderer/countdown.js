@@ -1,4 +1,4 @@
-/* FreeSR - pre-recording countdown */
+/* PSR - pre-recording countdown */
 (() => {
   'use strict';
   const api = window.freesr;

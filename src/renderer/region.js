@@ -1,4 +1,4 @@
-/* FreeSR - region selector (recording area + screenshot snipping) */
+/* PSR - region selector (recording area + screenshot snipping) */
 (() => {
   'use strict';
   const api = window.freesr;

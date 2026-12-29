@@ -41,7 +41,9 @@ class Library {
 
   async list(dirs) {
     const files = [];
-    for (const dir of dirs.filter(Boolean)) {
+    // recordings and screenshots may share one folder: scan it only once
+    const unique = new Map(dirs.filter(Boolean).map((d) => [path.resolve(d).toLowerCase(), d]));
+    for (const dir of unique.values()) {
       let names = [];
       try { names = await fsp.readdir(dir); } catch { continue; }
       for (const name of names) {

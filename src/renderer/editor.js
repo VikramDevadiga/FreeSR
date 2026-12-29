@@ -1,4 +1,4 @@
-/* FreeSR - built-in editor: trim, speed, resize, mute, convert, frame snapshots */
+/* PSR - built-in editor: trim, speed, resize, mute, convert, frame snapshots */
 (function () {
   'use strict';
   const api = window.freesr;

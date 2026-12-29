@@ -1,4 +1,4 @@
-// Generates FreeSR PNG icons with a tiny pure-Node PNG encoder (no deps).
+// Generates PSR PNG icons with a tiny pure-Node PNG encoder (no deps).
 // Output: assets/icon.png (256), assets/tray.png (32), assets/tray-rec.png (32)
 const fs = require('fs');
 const path = require('path');

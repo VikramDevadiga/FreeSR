@@ -1,4 +1,4 @@
-/* FreeSR - "?" help tips with small animated previews of what a feature does.
+/* PSR - "?" help tips with small animated previews of what a feature does.
  *
  * Markup: <button type="button" class="help" data-help="smartZoom">?</button>
  * Hover or focus the button to show the preview; Esc, scrolling or leaving hides it.
@@ -88,7 +88,7 @@
       const time = `${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
       // same substitution and clean-up as makeBaseName() in main.js
       const name = val('[data-setting="fileNameTemplate"]').replace(/\{date\}/g, date).replace(/\{time\}/g, time)
-        .replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 180) || `FreeSR ${date} ${time}`;
+        .replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 180) || `PSR ${date} ${time}`;
       const fmt = $('[data-setting="capture.format"] button.active');
       const ext = fmt ? fmt.dataset.value : 'mp4';
       return `<div class="hp-file"><span class="hp-file-ic"><svg><use href="#i-film"/></svg></span><span class="hp-file-name">${esc(name)}.${esc(ext)}</span></div>
@@ -136,12 +136,12 @@
     },
     hideUi: {
       title: 'Hide controls from recordings', scene: 'hideUi',
-      text: 'FreeSR\'s control bar and window stay visible to you but are left out of the recording.',
+      text: 'PSR\'s control bar and window stay visible to you but are left out of the recording.',
       note: 'While you record, other screen capture and screen sharing apps can\'t see them either.',
     },
     closeToTray: {
       title: 'Keep running in tray', scene: 'tray',
-      text: 'Closing the window keeps FreeSR running in the system tray, so your hotkeys keep working. Click the tray icon to bring it back, or right-click it to quit.',
+      text: 'Closing the window keeps PSR running in the system tray, so your hotkeys keep working. Click the tray icon to bring it back, or right-click it to quit.',
     },
     fileName: {
       title: 'File name', scene: 'file',
