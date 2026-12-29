@@ -51,6 +51,10 @@ PSR, by RedRope, is a desktop screen recorder with the features paid recorders c
 
 All of them can be changed in **Settings → Global hotkeys**.
 
+## Download
+
+Get the Windows installer from the [releases page](https://github.com/VikramDevadiga/psr-downloads/releases/latest).
+
 ## Run from source
 
 Requires Node.js 18 or newer.
@@ -60,7 +64,7 @@ npm install
 npm start
 ```
 
-> npm 11 may block install scripts. If the Electron binary is missing after `npm install`, run `node node_modules/electron/install.js` once.
+> npm 11 may block install scripts. If the Electron or ffmpeg binary is missing after `npm install`, run `node node_modules/electron/install.js` or `node node_modules/ffmpeg-static/install.js` once. Without ffmpeg, recordings stay as raw `.flv` files.
 
 ## Build an installer
 
@@ -105,3 +109,11 @@ system audio + mic ─► WebAudio mixer ─► timestamp-aligned AudioEncoder (
 - `src/renderer/controlbar.*`, `overlay.*`, `webcam.*`, `region.*`, `countdown.*`: the floating windows.
 
 Built with Electron, ffmpeg-static and uiohook-napi.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+PSR's own code is under the [MIT License](LICENSE). The installer also includes third-party software under its own licenses, including ffmpeg (GPL-3.0-or-later), which PSR runs as a separate program.
